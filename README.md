@@ -49,7 +49,7 @@ The adapter provides:
 <li>Lifecycle management of Linkerd</li>
 <li>Lifecycle management of sample applications</li>
 <li>Performance management of Linkerd and its workloads, including Prometheus and Grafana integration</li>
-<li>Configuration management and best practices validation of Linkerd</li>
+<li>Configuration management of Linkerd</li>
 <li>Custom configuration and service mesh pattern operations</li>
 </ul>
 
