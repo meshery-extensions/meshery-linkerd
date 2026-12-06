@@ -100,7 +100,7 @@ func main() {
 	// 	os.Exit(1)
 	// }
 	e := events.NewEventStreamer()
-	// Initialize Handler intance
+	// Initialize Handler instance
 	handler := linkerd.New(cfg, log, kubeconfigHandler, e)
 	handler = adapter.AddLogger(log, handler)
 	service.EventStreamer = e

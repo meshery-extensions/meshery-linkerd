@@ -21,7 +21,7 @@ var (
 	// generated when private key generation fails
 	ErrGeneratePKCode = "1105"
 	// ErrGenerateDefaultRootCACode represents the error code which is
-	// generated when defaut root CA generation fails
+	// generated when default root CA generation fails
 	ErrGenerateDefaultRootCACode = "1106"
 )
 
