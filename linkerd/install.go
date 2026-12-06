@@ -42,7 +42,7 @@ func (linkerd *Linkerd) installLinkerd(del bool, version, namespace string, kube
 	linkerd.Log.Info(fmt.Sprintf("Requested action is delete: %v", del))
 	linkerd.Log.Info(fmt.Sprintf("Requested action is in namespace: %s", namespace))
 
-	// Overiding the namespace to be empty
+	// Overriding the namespace to be empty
 	// This is intentional as deploying linkerd on custom namespace
 	// is a bit tricky
 	st := status.Installing
