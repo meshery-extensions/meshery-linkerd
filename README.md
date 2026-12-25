@@ -26,6 +26,12 @@
 
 </div>
 
+## Overview
+
+The Linkerd adapter is a Meshery extension for managing Linkerd service meshes on Kubernetes.
+It lets you install and remove Linkerd, deploy sample applications, and test mesh performance from Meshery.
+For setup steps and examples, see the [Meshery Adapter for Linkerd documentation](https://docs.meshery.io/extensions/adapters/linkerd/).
+
 <p style="clear:both;">
 <h2><a href="https://meshery.io/">Meshery</a></h2>
 <a href="https://meshery.io"><img src="/img/readme/meshery-logo-light-text.svg"
