@@ -107,7 +107,7 @@ func ErrDownloadBinary(err error) error {
 
 // ErrInstallBinary is the error while downloading linkerd binary
 func ErrInstallBinary(err error) error {
-	return errors.New(ErrInstallBinaryCode, errors.Alert, []string{"Error installing Linkerd binary: "}, []string{err.Error()}, []string{"The adapter may not have permission to write the Linkerd binary to disk", "The downloaded Linkerd binary may be incomplete"}, []string{"Make sure the adapter has write access to its configuration directory", "Retry the operation so the Linkerd binary is downloaded again"})
+	return errors.New(ErrInstallBinaryCode, errors.Alert, []string{"Error installing Linkerd binary: "}, []string{err.Error()}, []string{"The adapter may not have permission to write the Linkerd binary to disk", "The downloaded Linkerd binary may be incomplete"}, []string{"Make sure the adapter has write access to its configuration directory", "Remove any incomplete cached Linkerd binary from the adapter configuration directory before retrying"})
 }
 
 // ErrClientConfig is the error for setting client config

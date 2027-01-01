@@ -26,7 +26,7 @@ const (
 )
 
 var (
-	ErrEmptyConfig = errors.New(ErrEmptyConfigCode, errors.Alert, []string{"Config is empty"}, []string{"The adapter configuration is empty"}, []string{"The configuration file may be missing or could not be loaded"}, []string{"Make sure the adapter configuration file exists and is readable", "Restart the Linkerd adapter so the configuration is reloaded"})
+	ErrEmptyConfig = errors.New(ErrEmptyConfigCode, errors.Alert, []string{"Config is empty"}, []string{"The adapter configuration is empty"}, []string{"The requested configuration provider is not supported by the adapter"}, []string{"Select a supported configuration provider", "Restart the Linkerd adapter after correcting the configuration provider"})
 )
 
 // ErrGetLatestReleases is the error for fetching linkerd releases
