@@ -57,7 +57,10 @@ func (linkerd *Linkerd) installLinkerd(del bool, version, namespace string, kube
 	}
 
 	if err := linkerd.applyHelmChart(version, namespace, del, kubeconfigs); err != nil {
-		linkerd.Log.Error(ErrInstallLinkerd(err))
+		// Helm may fail when Linkerd was installed via the linkerd binary or
+		// manifests and no Helm release exists. This is not fatal yet: the
+		// manifest fallback below can still succeed, so log it as a warning.
+		linkerd.Log.Warn(ErrInstallLinkerd(err))
 
 		linkerd.Log.Info("Attempting manifest installation...")
 

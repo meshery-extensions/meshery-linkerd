@@ -26,17 +26,17 @@ const (
 )
 
 var (
-	ErrEmptyConfig = errors.New(ErrEmptyConfigCode, errors.Alert, []string{"Config is empty"}, []string{}, []string{}, []string{})
+	ErrEmptyConfig = errors.New(ErrEmptyConfigCode, errors.Alert, []string{"Config is empty"}, []string{"The adapter configuration is empty"}, []string{"The requested configuration provider is not supported by the adapter"}, []string{"Select a supported configuration provider", "Restart the Linkerd adapter after correcting the configuration provider"})
 )
 
 // ErrGetLatestReleases is the error for fetching linkerd releases
 func ErrGetLatestReleases(err error) error {
-	return errors.New(ErrGetLatestReleasesCode, errors.Alert, []string{"unable to fetch release info"}, []string{err.Error(), "Unable to get the latest release info from the GithubAPI"}, []string{"Checkout https://docs.github.com/en/rest/reference/repos#releases for more info"}, []string{})
+	return errors.New(ErrGetLatestReleasesCode, errors.Alert, []string{"unable to fetch release info"}, []string{err.Error(), "Unable to get the latest release info from the GithubAPI"}, []string{"Could not reach the GitHub API to fetch Linkerd release information"}, []string{"Check network connectivity from the adapter to github.com", "See https://docs.github.com/en/rest/reference/repos#releases for more info"})
 }
 
 // ErrGetLatestReleaseNames is the error for fetching linkerd releases
 func ErrGetLatestReleaseNames(err error) error {
-	return errors.New(ErrGetLatestReleaseNamesCode, errors.Alert, []string{"failed to extract release names"}, []string{err.Error()}, []string{"Invalid release format"}, []string{})
+	return errors.New(ErrGetLatestReleaseNamesCode, errors.Alert, []string{"failed to extract release names"}, []string{err.Error()}, []string{"Invalid release format"}, []string{"Retry the operation so the Linkerd release information is fetched again", "Report the issue if the release format has changed upstream"})
 }
 
 // ErrGetFileNames is the error for fetching linkerd releases
